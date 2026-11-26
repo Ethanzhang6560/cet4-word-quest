@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b30"/><stop offset="1" stop-color="#080c16"/></linearGradient><radialGradient id="glow"><stop stop-color="#4ee1c1" stop-opacity=".28"/><stop offset="1" stop-color="#4ee1c1" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/><circle cx="900" cy="280" r="360" fill="url(#glow)"/>
+  <path d="M876 130h125a32 32 0 0 1 32 32v264H922a46 46 0 0 1-46-46z" fill="#14283a" stroke="#4ee1c1" stroke-width="8"/>
+  <path d="M918 215h72m-72 52h56m-56 52h67" stroke="#b9ffe9" stroke-width="12" stroke-linecap="round"/>
+  <text x="100" y="280" fill="#ffe29a" font-size="30" font-family="Arial,sans-serif" letter-spacing="12">CET-4 RPG ADVENTURE</text>
+  <text x="94" y="390" fill="#f4f7ff" font-size="84" font-weight="700" font-family="Arial,'Microsoft YaHei',sans-serif">词境远征</text>
+  <text x="100" y="454" fill="#4ee1c1" font-size="30" font-family="Arial,sans-serif" letter-spacing="10">WORD REALM</text>
+  <text x="100" y="530" fill="#a9b8ce" font-size="26" font-family="Arial,'Microsoft YaHei',sans-serif">闯关 · 连击 · Boss 战 · 写作与翻译</text>
+</svg>

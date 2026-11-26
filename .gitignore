@@ -1,0 +1,7 @@
+# Source archives and helper scripts used only to build the bundled word list.
+data-src/
+
+# Local OS/editor files
+Thumbs.db
+.DS_Store
+.vscode/

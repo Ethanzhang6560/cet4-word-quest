@@ -1,0 +1,14 @@
+{
+  "name": "词境远征 · WORD REALM",
+  "short_name": "词境远征",
+  "description": "把 CET-4 单词打成一场 RPG。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

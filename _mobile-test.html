@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>mobile harness</title>
+<style>html,body{margin:0;padding:0;background:#060912;overflow:hidden}iframe{display:block;width:100vw;height:100vh;border:0}</style>
+</head>
+<body>
+<iframe id="frame" src="index.html"></iframe>
+<script>
+(async function(){
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const frame = document.getElementById('frame');
+  if (frame.contentDocument && frame.contentDocument.readyState !== 'complete'){
+    await new Promise(r => frame.addEventListener('load', r, { once:true }));
+  }
+  const doc = frame.contentDocument;
+  const win = frame.contentWindow;
+  const waitFor = async (fn, timeout=5000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < timeout){
+      try { if (fn()) return true; } catch(e){}
+      await sleep(100);
+    }
+    return false;
+  };
+  await waitFor(() => doc.querySelector('#boot') && doc.querySelector('#boot').classList.contains('done'), 8000);
+  await waitFor(() => doc.querySelector('#ob-start') || doc.querySelector('#view .hero'), 5000);
+  await sleep(500);
+  const start = doc.querySelector('#ob-start');
+  let clicked = false;
+  if (start){ start.click(); clicked = true; }
+  await sleep(600);
+  const params = new URLSearchParams(location.search);
+  const route = params.get('route');
+  if (route){
+    win.location.hash = route;
+    await sleep(900);
+  }
+  if (params.get('start') === '1'){
+    const btn = doc.querySelector('#intro-start');
+    if (btn) btn.click();
+    await sleep(700);
+  }
+  document.title = 'ready ' + JSON.stringify({
+    clicked,
+    modal: doc.querySelector('#modal-root')?.className,
+    w: win.innerWidth,
+    h: win.innerHeight,
+    sw: doc.documentElement.scrollWidth,
+    cw: doc.documentElement.clientWidth,
+    modalW: doc.querySelector('.modal')?.getBoundingClientRect().width,
+    bodyW: doc.body.getBoundingClientRect().width
+  });
+})();
+</script>
+</body>
+</html>

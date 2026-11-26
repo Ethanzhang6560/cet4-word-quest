@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="词境远征 WORD REALM：把 CET-4 单词打成一场 RPG。闯关、连击、Boss 战、写作竞技场与翻译熔炉。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="词境远征 · WORD REALM">
+  <meta property="og:description" content="把 CET-4 单词打成一场 RPG。邀请好友一起闯关、挑战 Boss、练习写作与翻译。">
+  <meta property="og:image" content="assets/share-card.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>词境远征 · WORD REALM</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/views.css">
+  <link rel="stylesheet" href="assets/css/battle.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div id="app" class="app">
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#/home" aria-label="词境远征首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 5h13a5 5 0 0 1 5 5v17H11a5 5 0 0 1-5-5V5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 5v17a5 5 0 0 0 5 5h13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11h8M11 16h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>词境远征</strong>
+          <small>WORD REALM</small>
+        </span>
+      </a>
+
+      <div class="sidebar-label">ADVENTURE</div>
+      <nav id="main-nav" class="main-nav" aria-label="主导航"></nav>
+
+      <div class="sidebar-label">STATUS</div>
+      <div id="sidebar-player" class="sidebar-player"></div>
+
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        <span>单机存档 · 自动保存</span>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header id="topbar" class="topbar"></header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航"></nav>
+  </div>
+
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="fx" class="fx" aria-hidden="true"></div>
+
+  <div id="boot" class="boot">
+    <div class="boot-inner">
+      <div class="boot-sigil">W</div>
+      <div class="boot-title">WORD REALM</div>
+      <div class="boot-sub">正在点亮词境…</div>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff6dc"/>
+        <stop offset=".65" stop-color="#ffe29a"/>
+        <stop offset="1" stop-color="#ffc857"/>
+      </linearGradient>
+      <linearGradient id="mFlame" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff7cf"/>
+        <stop offset=".45" stop-color="#ffce5c"/>
+        <stop offset="1" stop-color="#ff6b6b"/>
+      </linearGradient>
+      <linearGradient id="mBook" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7ef0d4"/>
+        <stop offset="1" stop-color="#3cc9b0"/>
+      </linearGradient>
+    </defs>
+    <symbol id="mascot" viewBox="0 0 120 140">
+      <ellipse cx="60" cy="129" rx="33" ry="7" fill="#000" opacity=".35"/>
+      <path d="M60 6 C69 19 79 27 75 39 C71 50 58 51 52 42 C47 34 52 25 57 18 C55 27 59 31 63 29 C67 25 62 16 60 6Z" fill="url(#mFlame)">
+        <animate attributeName="d" dur="2.6s" repeatCount="indefinite" values="M60 6 C69 19 79 27 75 39 C71 50 58 51 52 42 C47 34 52 25 57 18 C55 27 59 31 63 29 C67 25 62 16 60 6Z;M60 4 C71 18 77 29 72 41 C68 51 56 49 51 40 C47 32 54 23 58 16 C54 25 60 29 64 27 C68 23 61 14 60 4Z;M60 6 C69 19 79 27 75 39 C71 50 58 51 52 42 C47 34 52 25 57 18 C55 27 59 31 63 29 C67 25 62 16 60 6Z"/>
+      </path>
+      <path d="M23 67 C23 43 37 29 60 29 C83 29 97 43 97 67 L97 108 C97 112 93 114 90 111 L83 104 C80 101 77 101 74 104 L67 111 C64 114 60 114 57 111 L50 104 C47 101 44 101 41 104 L34 111 C31 114 27 112 27 108 Z" fill="url(#mBody)" stroke="#3a2a1a" stroke-width="3"/>
+      <rect x="42" y="57" width="13" height="19" rx="6" fill="#2b2033"/>
+      <rect x="66" y="57" width="13" height="19" rx="6" fill="#2b2033"/>
+      <circle cx="46.5" cy="62" r="3.2" fill="#fff"/>
+      <circle cx="70.5" cy="62" r="3.2" fill="#fff"/>
+      <ellipse cx="36" cy="82" rx="7" ry="4" fill="#ff8a8a" opacity=".72"/>
+      <ellipse cx="84" cy="82" rx="7" ry="4" fill="#ff8a8a" opacity=".72"/>
+      <path d="M54 82 Q60 88 66 82" stroke="#2b2033" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g transform="translate(39 96)">
+        <path d="M0 0 L20 4 L20 22 L0 18 Z" fill="url(#mBook)" stroke="#183f3a" stroke-width="2"/>
+        <path d="M20 4 L40 0 L40 18 L20 22 Z" fill="#a7ffe9" stroke="#183f3a" stroke-width="2"/>
+        <path d="M4 7 L16 9 M4 11 L16 13 M24 9 L36 7" stroke="#183f3a" stroke-width="1.5" opacity=".55"/>
+      </g>
+      <path d="M100 35 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#ffce5c"/>
+      <circle cx="19" cy="45" r="2.5" fill="#4ee1c1"/>
+    </symbol>
+  </svg>
+
+  <script src="assets/js/words.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/sprites.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/battle.js"></script>
+  <script src="assets/js/writing.js"></script>
+  <script src="assets/js/translation.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
